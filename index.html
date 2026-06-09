@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyageur Temporel | نور الدين أبطال</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f0d060;
+            --gold-dark: #8b6914;
+            --bg: #0a0a0a;
+            --card-bg: #111111;
+            --text: #e0e0e0;
+            --text-dim: #888;
+            --border: #222;
+            --glow: rgba(212, 175, 55, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Geneva', Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 20% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(100, 80, 30, 0.02) 0%, transparent 70%);
+            overflow-x: hidden;
+        }
+
+        /* جزيئات النجوم المتحركة */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+                box-shadow: 0 0 6px 2px var(--glow);
+            }
+        }
+
+        /* الحاوية الرئيسية */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            justify-content: center;
+        }
+
+        /* رأس الصفحة */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            font-size: 70px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px var(--glow));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .app-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            color: var(--text);
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .creator-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c59b27, #f0d060, #d4af37, #b8912e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            margin-top: 8px;
+            animation: goldShimmer 3s ease-in-out infinite;
+            text-shadow: none;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+        }
+
+        @keyframes goldShimmer {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+            }
+            50% {
+                filter: drop-shadow(0 0 25px rgba(240, 208, 96, 0.7));
+            }
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* البطاقة الرئيسية */
+        .voyage-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(212, 175, 55, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .voyage-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .voyage-card::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
+        }
+
+        .voyage-card:hover {
+            border-color: #333;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7), 0 0 40px var(--glow), inset 0 1px 0 rgba(212, 175, 55, 0.15);
+        }
+
+        /* أيقونة البوابة */
+        .portal-icon {
+            font-size: 100px;
+            display: block;
+            margin-bottom: 20px;
+            animation: portalPulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(100, 180, 255, 0.5));
+        }
+
+        @keyframes portalPulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(100, 180, 255, 0.4));
+            }
+            50% {
+                transform: scale(1.08);
+                filter: drop-shadow(0 0 40px rgba(150, 200, 255, 0.8));
+            }
+        }
+
+        /* نص الرحلة */
+        .voyage-label {
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .voyage-destination {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .voyage-date {
+            color: #aaa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .voyage-description {
+            color: #ccc;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            min-height: 80px;
+            transition: all 0.5s ease;
+        }
+
+        .voyage-details {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .detail-item {
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .detail-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .detail-label {
+            font-size: 0.7rem;
+            color: #666;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        /* زر السفر */
+        .travel-btn {
+            background: transparent;
+            border: 2px solid var(--gold-dark);
+            color: var(--gold);
+            padding: 15px 50px;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .travel-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold);
+            box-shadow: 0 0 30px var(--glow), 0 0 60px rgba(212, 175, 55, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .travel-btn:active {
+            transform: scale(0.96);
+            transition: transform 0.1s;
+        }
+
+        .travel-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .travel-btn:hover::after {
+            opacity: 1;
+        }
+
+        /* مؤقت العد التنازلي */
+        .countdown {
+            margin-top: 20px;
+            color: #555;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .countdown span {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* تأثير الانتقال */
+        .transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .transition-overlay.active {
+            opacity: 1;
+            animation: flashSequence 0.8s ease-out forwards;
+        }
+
+        @keyframes flashSequence {
+            0% {
+                opacity: 0;
+                background: #000;
+            }
+            20% {
+                opacity: 1;
+                background: #1a1a2e;
+            }
+            40% {
+                opacity: 1;
+                background: #000;
+            }
+            60% {
+                opacity: 0.8;
+                background: #0d0d1a;
+            }
+            100% {
+                opacity: 0;
+                background: #000;
+            }
+        }
+
+        /* تذييل */
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #444;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .footer .gold-text {
+            color: var(--gold-dark);
+        }
+
+        /* تأثير الجسيمات عند السفر */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 24px;
+            animation: particleFly 1.5s ease-out forwards;
+        }
+
+        @keyframes particleFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 600px) {
+            .voyage-card {
+                padding: 25px 20px;
+            }
+            .voyage-destination {
+                font-size: 1.5rem;
+            }
+            .portal-icon {
+                font-size: 70px;
+            }
+            .travel-btn {
+                padding: 12px 35px;
+                font-size: 0.95rem;
+            }
+            .app-title {
+                font-size: 1.8rem;
+                letter-spacing: 4px;
+            }
+            .creator-name {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- النجوم الخلفية -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- تأثير الانتقال -->
+    <div class="transition-overlay" id="transitionOverlay"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-container">
+        <!-- الرأس -->
+        <div class="header">
+            <span class="logo-icon">⏳</span>
+            <h1 class="app-title">Voyageur Temporel</h1>
+            <h2 class="creator-name">Nourddine Abatal</h2>
+            <p class="subtitle">محاكي السفر عبر الأكوان المتعددة</p>
+        </div>
+
+        <!-- بطاقة الرحلة -->
+        <div class="voyage-card" id="voyageCard">
+            <span class="portal-icon" id="portalIcon">🌀</span>
+            <div class="voyage-label">وجهة اليوم</div>
+            <div class="voyage-destination" id="destination">تحميل...</div>
+            <div class="voyage-date" id="voyageDate"></div>
+            <p class="voyage-description" id="description"></p>
+            <div class="voyage-details">
+                <div class="detail-item">
+                    <div class="detail-value" id="tempValue">--</div>
+                    <div class="detail-label">درجة الحرارة</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-value" id="gravityValue">--</div>
+                    <div class="detail-label">الجاذبية</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-value" id="civilizationValue">--</div>
+                    <div class="detail-label">الحضارة</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-value" id="dangerValue">--</div>
+                    <div class="detail-label">الخطر</div>
+                </div>
+            </div>
+            <button class="travel-btn" id="travelBtn" onclick="initiateTravel()">
+                ⚡ انطلق عبر الزمن ⚡
+            </button>
+            <div class="countdown">
+                الرحلة التالية متاحة بعد: <span id="countdownTimer">--:--:--</span>
+            </div>
+        </div>
+
+        <!-- تذييل -->
+        <div class="footer">
+            <span class="gold-text">✦</span> Voyageur Temporel © 2026 | <span class="gold-text">Nourddine Abatal</span> <span class="gold-text">✦</span>
+        </div>
+    </div>
+
+    <script>
+        // ============ نواة محاكاة السفر عبر الزمن ============
+
+        // قاعدة بيانات الأكوان والعوالم
+        const universeDatabase = {
+            timePeriods: [
+                'المستقبل البعيد 4021',
+                'الماضي السحيق 12000 ق.م',
+                'عصر الديناصورات',
+                'مصر القديمة 2500 ق.م',
+                'روما الإمبراطورية',
+                'العصر الذهبي الإسلامي',
+                'عصر النهضة',
+                'المستقبل القريب 2150',
+                'ما بعد البشرية 10000',
+                'عصر الذكاء الاصطناعي',
+                'الانفجار العظيم',
+                'نهاية الكون',
+                'عصر الآلهة',
+                'أتلانتس المفقودة',
+                'المريخ المستعمر 3100'
+            ],
+            parallelUniverses: [
+                'كون مرآتي معكوس',
+                'كون من المادة المظلمة',
+                'كون ثنائي الأبعاد',
+                'كون بلوري شفاف',
+                'كون مائي بالكامل',
+                'كون من الطاقة النقية',
+                'كون الأحلام الجماعية',
+                'كون الرياضيات المجردة',
+                'كون الظلال الحية',
+                'كون الموسيقى المتجسدة',
+                'كون النسيان الأبدي',
+                'كون الذكريات المفقودة',
+                'كون الألوان الواعية',
+                'كون الفراشات العملاقة',
+                'كون الأبواب اللانهائية'
+            ],
+            locations: [
+                'مدينة طائرة بين السحب',
+                'مكتبة تحتوي كل المعرفة',
+                'غابة من الكريستال الحي',
+                'محيط من النجوم السائلة',
+                'كهف الأصداء الأبدية',
+                'جبل يخترق أبعاد الواقع',
+                'حديقة الزمن المتجمد',
+                'سوق بين المجرات',
+                'معبد النور الأول',
+                'جزيرة خارج نسيج الزمكان',
+                'مدينة مهجورة على قمر ناءٍ',
+                'قصر من الذهب الخالص',
+                'برج يصل إلى السماء السابعة',
+                'نهر من الذكريات المتدفقة',
+                'صحراء الزجاج المتوهج'
+            ],
+            beings: [
+                'كائنات من ضوء صافٍ',
+                'آليون متطورون بوعي بشري',
+                'تنانين كونية حكيمة',
+                'ظلال واعية تتحدث بالهمس',
+                'أرواح الزمن الهائمة',
+                'عمالقة من غبار النجوم',
+                'مكتبيون خالدون يحرسون المعرفة',
+                'فراشات تنسج الواقع',
+                'موسيقيون يعزفون نسيج الكون',
+                'حراس البوابات البعدية',
+                'كائنات هندسية متغيرة',
+                'شعراء يكتبون بالمجرات',
+                'رسامون يخلقون الأكوان',
+                'مسافرون مثلك من أزمنة أخرى',
+                'نسّاجو المصائر والأقدار'
+            ],
+            atmospheres: [
+                'هواء معطر برائحة الياسمين الكوني',
+                'نسيم يحمل همسات العصور',
+                'سماء بنفسجية تتلألأ كالألماس',
+                'غلاف جوي من الذهب السائل',
+                'ضباب فضي يحكي قصصاً قديمة',
+                'رياح تعزف سيمفونية النسيان',
+                'سماء مرصعة بثلاثة أقمار',
+                'غيوم من بخور مقدس',
+                'أمطار من ضوء القمر',
+                'شفق قطبي دائم بألف لون'
+            ]
+        };
+
+        // توليد وصف فريد
+        function generateUniqueDescription(seed) {
+            const rng = seededRandom(seed);
+            const timeIdx = Math.floor(rng() * universeDatabase.timePeriods.length);
+            const universeIdx = Math.floor(rng() * universeDatabase.parallelUniverses.length);
+            const locationIdx = Math.floor(rng() * universeDatabase.locations.length);
+            const beingIdx = Math.floor(rng() * universeDatabase.beings.length);
+            const atmosphereIdx = Math.floor(rng() * universeDatabase.atmospheres.length);
+
+            const time = universeDatabase.timePeriods[timeIdx];
+            const universe = universeDatabase.parallelUniverses[universeIdx];
+            const location = universeDatabase.locations[locationIdx];
+            const beings = universeDatabase.beings[beingIdx];
+            const atmosphere = universeDatabase.atmospheres[atmosphereIdx];
+
+            return `تجد نفسك في <strong>${time}</strong>، داخل <strong>${universe}</strong>. أمامك <strong>${location}</strong> حيث ${atmosphere}. تقابلك ${beings} التي ترحب بك في هذا العالم العجيب. كل خطوة هنا تكشف سراً جديداً من أسرار الوجود.`;
+        }
+
+        // مولد أرقام شبه عشوائي مع بذرة
+        function seededRandom(seed) {
+            let s = seed;
+            return function() {
+                s = (s * 16807 + 0) % 2147483647;
+                return (s - 1) / 2147483646;
+            };
+        }
+
+        // الحصول على تاريخ اليوم كبذرة فريدة
+        function getDailySeed() {
+            const now = new Date();
+            return now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+        }
+
+        // توليد بيانات الرحلة
+        function generateVoyageData() {
+            const seed = getDailySeed();
+            const rng = seededRandom(seed);
+
+            const timeIdx = Math.floor(rng() * universeDatabase.timePeriods.length);
+            const universeIdx = Math.floor(rng() * universeDatabase.parallelUniverses.length);
+            const locationIdx = Math.floor(rng() * universeDatabase.locations.length);
+
+            const destinationName = universeDatabase.locations[locationIdx];
+            const timePeriod = universeDatabase.timePeriods[timeIdx];
+            const universeName = universeDatabase.parallelUniverses[universeIdx];
+
+            return {
+                destination: destinationName,
+                date: `${timePeriod} | ${universeName}`,
+                description: generateUniqueDescription(seed),
+                temperature: Math.floor(rng() * 800 - 200) + '°C',
+                gravity: (rng() * 9.9 + 0.1).toFixed(1) + ' G',
+                civilizationLevel: ['بدائية', 'متطورة', 'متوسطة', 'ما بعد الفيزياء', 'كونية', 'سائلة', 'بلورية'][Math.floor(rng() * 7)],
+                dangerLevel: ['آمن تماماً 🟢', 'حذر 🟡', 'متوسط 🟠', 'خطير 🔴', 'مجهول ⚫'][Math.floor(rng() * 5)],
+                portalIcons: ['🌀', '🌌', '✨', '💫', '⚛️', '🔮', '🌟', '💠', '🕳️', '🌈', '⚡', '🎭', '🪐', '☄️', '🌐']
+            };
+        }
+
+        // عرض بيانات الرحلة
+        function displayVoyage(data) {
+            document.getElementById('destination').textContent = data.destination;
+            document.getElementById('voyageDate').textContent = data.date;
+            document.getElementById('description').innerHTML = data.description;
+            document.getElementById('tempValue').textContent = data.temperature;
+            document.getElementById('gravityValue').textContent = data.gravity;
+            document.getElementById('civilizationValue').textContent = data.civilizationLevel;
+            document.getElementById('dangerValue').textContent = data.dangerLevel;
+
+            const portalIcon = document.getElementById('portalIcon');
+            const randomIcon = data.portalIcons[Math.floor(Math.random() * data.portalIcons.length)];
+            portalIcon.textContent = randomIcon;
+
+            // تأثير وميض على البطاقة
+            const card = document.getElementById('voyageCard');
+            card.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                card.style.transform = 'scale(1)';
+            }, 300);
+        }
+
+        // تأثير السفر
+        function initiateTravel() {
+            const overlay = document.getElementById('transitionOverlay');
+            const travelBtn = document.getElementById('travelBtn');
+
+            // تعطيل الزر مؤقتاً
+            travelBtn.disabled = true;
+            travelBtn.style.opacity = '0.6';
+            travelBtn.textContent = '⏳ جارٍ السفر عبر الزمن...';
+
+            // تشغيل تأثير الانتقال
+            overlay.classList.add('active');
+
+            // إطلاق جزيئات
+            spawnParticles();
+
+            // إعادة تعيين بعد انتهاء التأثير
+            setTimeout(() => {
+                overlay.classList.remove('active');
+                travelBtn.disabled = false;
+                travelBtn.style.opacity = '1';
+                travelBtn.textContent = '⚡ انطلق عبر الزمن ⚡';
+
+                // تحديث البيانات برحلة جديدة عشوائية (محاكاة السفر الفوري)
+                const newData = generateVoyageData();
+                // تعديل بسيط لجعلها تبدو كوجهة جديدة
+                newData.destination = universeDatabase.locations[
+                    Math.floor(Math.random() * universeDatabase.locations.length)
+                ];
+                newData.date = universeDatabase.timePeriods[
+                    Math.floor(Math.random() * universeDatabase.timePeriods.length)
+                ] + ' | ' + universeDatabase.parallelUniverses[
+                    Math.floor(Math.random() * universeDatabase.parallelUniverses.length)
+                ];
+                newData.description = generateUniqueDescription(Math.floor(Math.random() * 999999));
+                displayVoyage(newData);
+            }, 800);
+        }
+
+        // إطلاق جزيئات التأثير
+        function spawnParticles() {
+            const emojis = ['✨', '💫', '⭐', '🌟', '⚡', '🔮', '💠', '🌀', '🌌', '💥'];
+            const count = 30;
+
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('span');
+                    particle.className = 'particle';
+                    particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    particle.style.left = (Math.random() * 80 + 10) + '%';
+                    particle.style.top = (Math.random() * 80 + 10) + '%';
+                    particle.style.setProperty('--tx', (Math.random() * 300 - 150) + 'px');
+                    particle.style.setProperty('--ty', (Math.random() * -300 - 50) + 'px');
+                    particle.style.animationDuration = (Math.random() * 1 + 1) + 's';
+                    document.body.appendChild(particle);
+
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 2000);
+                }, i * 20);
+            }
+        }
+
+        // إنشاء النجوم
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            const count = 120;
+
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = (Math.random() * 3 + 1) + 'px';
+                star.style.height = star.style.width;
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                star.style.setProperty('--delay', Math.random() * 5 + 's');
+                container.appendChild(star);
+            }
+        }
+
+        // مؤقت العد التنازلي لليوم التالي
+        function updateCountdown() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+
+            const diff = tomorrow - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('countdownTimer').textContent =
+                String(hours).padStart(2, '0') + ':' +
+                String(minutes).padStart(2, '0') + ':' +
+                String(seconds).padStart(2, '0');
+        }
+
+        // التحقق من تغير اليوم
+        let lastDay = new Date().getDate();
+        function checkDayChange() {
+            const currentDay = new Date().getDate();
+            if (currentDay !== lastDay) {
+                lastDay = currentDay;
+                const newData = generateVoyageData();
+                displayVoyage(newData);
+            }
+        }
+
+        // التهيئة
+        function init() {
+            createStars();
+            const voyageData = generateVoyageData();
+            displayVoyage(voyageData);
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            setInterval(checkDayChange, 60000); // التحقق كل دقيقة
+        }
+
+        // بدء التطبيق
+        document.addEventListener('DOMContentLoaded', init);
+
+        console.log('%c🚀 Voyageur Temporel %c| %cNourddine Abatal %c✨',
+            'color: #d4af37; font-size: 20px;',
+            '',
+            'color: #f0d060; font-weight: bold; font-size: 16px;',
+            '');
+        console.log('%cرحلة سعيدة عبر الأكوان المتعددة! 🌌',
+            'color: #aaa; font-style: italic;');
+    </script>
+</body>
+</html>
